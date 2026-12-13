@@ -1,0 +1,15 @@
+#!/bin/sh
+# This is a simple shell script to act as an entrypoint for the VM
+
+# Load the parser and lexer
+. include/parser.h
+. include/lexer.h
+
+# Parse and execute the input
+input=$1
+if [ -z "$input" ]; then
+    echo 'Please provide a file or input string to parse and execute'
+else
+    result=$(./$(EXEC) -f "$input")
+    echo $result
+fi
